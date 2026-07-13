@@ -35,8 +35,8 @@ class ClientResource extends JsonResource
             'mother_contact' => $this->mother_contact,
             'motor' => MotorResource::collection($this->whenLoaded('motor')),
             'datetime' => DateTimeResource::make($this->created_at),
-            'whoCreated' => $this->user
-
+            'avatar_url' => $this->avatar_url,
+            // 'avatar_url' => $this->avatarUrl(),
         ];
     }
 }

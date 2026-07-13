@@ -54,7 +54,6 @@ class User extends Authenticatable implements MustVerifyEmail
         // if ($this->profile_photo_path) {
         //     return Storage::disk('local')->url($this->profile_photo_path);
         // }
-
         return "https://ui-avatars.com/api/?name=" . urlencode($this->name);
     }
 

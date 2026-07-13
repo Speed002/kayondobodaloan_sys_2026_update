@@ -301,7 +301,7 @@
                     </li>
                     <li style="margin-bottom:20px;">
                             <strong>1.3. PAYMENT</strong>
-                            The hirer has paid Ugx. <span class="red-color">{{$loan->initial_deposit}}</span> as an initial deposit. Additionally, The hirer shall make weekly deposits of Ugx. <span class="red-color">{{$loan->weekly_deposit}}</span> in advance of Sunday of every week for a period of <span class="red-color">{{$loan->total_weeks}} weeks.</span> A rough period of <span class="red-color">{{$loan->agreed_months}} months</span>, with effect from <span class="red-color">{{$loan->starting_week_date}}</span>. The summation of these amounts shall be selling price of the motor vehicle
+                            The hirer has paid UGX. <span class="red-color">{{number_format($loan->initial_deposit, 2, '.', ',')}}</span> as an initial deposit. Additionally, The hirer shall make weekly deposits of UGX. <span class="red-color">{{number_format($loan->weekly_deposit, 2, '.', ',')}}</span> in advance of Sunday of every week for a period of <span class="red-color">{{$loan->total_weeks}} weeks.</span> A rough period of <span class="red-color">{{$loan->agreed_months}} months</span>, with effect from <span class="red-color">{{$loan->starting_week_date}}</span>. The summation of these amounts shall be selling price of the motor vehicle
                     </li>
                     <li>
                             <strong>1.6. Sales price:</strong> the Hirer has an option to complete the Agreement requirements early thereby claiming Ownership earlier.
@@ -369,7 +369,7 @@
                                 4.3.4. Where the Hirer pays at least Eighty percent (80%) of the arrears within fourteen (14) days from the date of repossession of the motorcycle or reaching on any mutual agreement, the Owner may at its full discretion, return the motorcycle to the Hirer, and this Agreement will continue the basis laid out herein.
                         </li>
                         <li class="red-color">
-                            4.3.5. In a situation where the agreed period of loan payment comes to an end the the Hirer has loan balances, he will be fined to pay two times the debt balance. For example, if the balance is Ugx. 200,000, the Hirer shall pay Ugx. 400,000 as fine. Alternatively, the hirer may be required to continue paying weekly deposits until he is set to bring the remaining balance at the end of the agreement at once, these extra weeks serve as fines, not deducting on the debt.
+                            4.3.5. In a situation where the agreed period of loan payment comes to an end the the Hirer has loan balances, he will be fined to pay two times the debt balance. For example, if the balance is UGX. 200,000, the Hirer shall pay UGX. 400,000 as fine. Alternatively, the hirer may be required to continue paying weekly deposits until he is set to bring the remaining balance at the end of the agreement at once, these extra weeks serve as fines, not deducting on the debt.
                     </li>
                     </ol>
                 </ul>

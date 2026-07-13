@@ -5,106 +5,291 @@
 </script>
 
 <template>
-    <!-- Step 1 Fields (Personal Details) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-            <label for="name">Name</label>
-            <input type="text" v-model="form.name" class="w-full text-gray-900 border-gray-300 text-sm rounded-md" placeholder="e.g., John Doe">
-            <div v-if="form.errors.name" class="text-xs text-rose-600 mt-1">
-                {{ form.errors.name }}
-            </div>
-        </div>
-        <div>
-            <label for="nin">NIN Number</label>
-            <input type="text" v-model="form.nin" class="w-full text-gray-900 border-gray-300 text-sm rounded-md" placeholder="e.g., NIN Number">
-            <div v-if="form.errors.nin" class="text-xs text-rose-600 mt-1">
-                {{ form.errors.nin }}
-            </div>
-        </div>
-    </div>
+    <div class="space-y-6">
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-            <label for="dob">Date of Birth</label>
-            <input type="date" v-model="form.dob" class="w-full text-gray-900 border-gray-300 text-sm rounded-md">
-            <div v-if="form.errors.dob" class="text-xs text-rose-600 mt-1">
-                {{ form.errors.dob }}
-            </div>
+        <!-- Section Header -->
+        <div class="border-b border-slate-700 pb-3">
+            <h2 class="text-lg font-semibold text-white">
+                Personal Information
+            </h2>
+            <p class="text-sm text-gray-400 mt-1">
+                Enter the client's personal details.
+            </p>
         </div>
-        <div>
-            <label for="contact">Contact</label>
-            <input type="text" v-model="form.contact" class="w-full text-gray-900 border-gray-300 text-sm rounded-md" placeholder="e.g., +256123456789">
-            <div v-if="form.errors.contact" class="text-xs text-rose-600 mt-1">
-                {{ form.errors.contact }}
-            </div>
-        </div>
-    </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-            <label for="occupation">Occupation</label>
-            <input type="text" v-model="form.occupation" class="w-full text-gray-900 border-gray-300 text-sm rounded-md" placeholder="e.g., Engineer">
-            <div v-if="form.errors.occupation" class="text-xs text-rose-600 mt-1">
-                {{ form.errors.occupation }}
-            </div>
-        </div>
-        <div>
-            <label for="residence">Residence</label>
-            <input type="text" v-model="form.residence" class="w-full text-gray-900 border-gray-300 text-sm rounded-md" placeholder="e.g., Kampala">
-            <div v-if="form.errors.residence" class="text-xs text-rose-600 mt-1">
-                {{ form.errors.residence }}
-            </div>
-        </div>
-    </div>
+        <!-- Name / NIN -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-            <label for="stage_name">Stage Name</label>
-            <input type="text" v-model="form.stage_name" class="w-full text-gray-900 border-gray-300 text-sm rounded-md" placeholder="e.g., DJ Speed">
-            <div v-if="form.errors.stage_name" class="text-xs text-rose-600 mt-1">
-                {{ form.errors.stage_name }}
-            </div>
-        </div>
-        <div>
-            <label for="date_of_agreement">Date of Agreement</label>
-            <input type="date" v-model="form.date_of_agreement" class="w-full text-gray-900 border-gray-300 text-sm rounded-md">
-            <div v-if="form.errors.date_of_agreement" class="text-xs text-rose-600 mt-1">
-                {{ form.errors.date_of_agreement }}
-            </div>
-        </div>
-    </div>
+            <div class="space-y-2">
+                <label class="text-sm font-medium text-gray-300">
+                    Name
+                </label>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-            <label for="father_name">Father's Name</label>
-            <input type="text" v-model="form.father_name" class="w-full text-gray-900 border-gray-300 text-sm rounded-md" placeholder="e.g., John Doe Sr.">
-            <div v-if="form.errors.father_name" class="text-xs text-rose-600 mt-1">
-                {{ form.errors.father_name }}
-            </div>
-        </div>
-        <div>
-            <label for="father_contact">Father's Contact</label>
-            <input type="text" v-model="form.father_contact" class="w-full text-gray-900 border-gray-300 text-sm rounded-md" placeholder="e.g., +256987654321">
-            <div v-if="form.errors.father_contact" class="text-xs text-rose-600 mt-1">
-                {{ form.errors.father_contact }}
-            </div>
-        </div>
-    </div>
+                <input
+                    type="text"
+                    v-model="form.name"
+                    placeholder="e.g. John Doe"
+                    class="form-input"
+                >
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-            <label for="mother_name">Mother's Name</label>
-            <input type="text" v-model="form.mother_name" class="w-full text-gray-900 border-gray-300 text-sm rounded-md" placeholder="e.g., Jane Doe">
-            <div v-if="form.errors.mother_name" class="text-xs text-rose-600 mt-1">
-                {{ form.errors.mother_name }}
+                <p
+                    v-if="form.errors.name"
+                    class="text-xs text-rose-400"
+                >
+                    {{ form.errors.name }}
+                </p>
             </div>
-        </div>
-        <div>
-            <label for="mother_contact">Mother's Contact</label>
-            <input type="text" v-model="form.mother_contact" class="w-full text-gray-900 border-gray-300 text-sm rounded-md" placeholder="e.g., +256123987654">
-            <div v-if="form.errors.mother_contact" class="text-xs text-rose-600 mt-1">
-                {{ form.errors.mother_contact }}
+
+            <div class="space-y-2">
+                <label class="text-sm font-medium text-gray-300">
+                    NIN Number
+                </label>
+
+                <input
+                    type="text"
+                    v-model="form.nin"
+                    placeholder="e.g. CM123456789ABCDE"
+                    class="form-input"
+                >
+
+                <p
+                    v-if="form.errors.nin"
+                    class="text-xs text-rose-400"
+                >
+                    {{ form.errors.nin }}
+                </p>
             </div>
+
         </div>
+
+        <!-- DOB / Contact -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+            <div class="space-y-2">
+                <label class="text-sm font-medium text-gray-300">
+                    Date of Birth
+                </label>
+
+                <input
+                    type="date"
+                    v-model="form.dob"
+                    class="form-input"
+                >
+
+                <p
+                    v-if="form.errors.dob"
+                    class="text-xs text-rose-400"
+                >
+                    {{ form.errors.dob }}
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-sm font-medium text-gray-300">
+                    Contact
+                </label>
+
+                <input
+                    type="text"
+                    v-model="form.contact"
+                    placeholder="+256..."
+                    class="form-input"
+                >
+
+                <p
+                    v-if="form.errors.contact"
+                    class="text-xs text-rose-400"
+                >
+                    {{ form.errors.contact }}
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Occupation / Residence -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+            <div class="space-y-2">
+                <label class="text-sm font-medium text-gray-300">
+                    Occupation
+                </label>
+
+                <input
+                    type="text"
+                    v-model="form.occupation"
+                    placeholder="e.g. Engineer"
+                    class="form-input"
+                >
+
+                <p
+                    v-if="form.errors.occupation"
+                    class="text-xs text-rose-400"
+                >
+                    {{ form.errors.occupation }}
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-sm font-medium text-gray-300">
+                    Residence
+                </label>
+
+                <input
+                    type="text"
+                    v-model="form.residence"
+                    placeholder="e.g. Kampala"
+                    class="form-input"
+                >
+
+                <p
+                    v-if="form.errors.residence"
+                    class="text-xs text-rose-400"
+                >
+                    {{ form.errors.residence }}
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Stage / Agreement -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+            <div class="space-y-2">
+                <label class="text-sm font-medium text-gray-300">
+                    Stage Name
+                </label>
+
+                <input
+                    type="text"
+                    v-model="form.stage_name"
+                    placeholder="e.g. Nakawa Stage"
+                    class="form-input"
+                >
+
+                <p
+                    v-if="form.errors.stage_name"
+                    class="text-xs text-rose-400"
+                >
+                    {{ form.errors.stage_name }}
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-sm font-medium text-gray-300">
+                    Agreement Date
+                </label>
+
+                <input
+                    type="date"
+                    v-model="form.date_of_agreement"
+                    class="form-input"
+                >
+
+                <p
+                    v-if="form.errors.date_of_agreement"
+                    class="text-xs text-rose-400"
+                >
+                    {{ form.errors.date_of_agreement }}
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Father -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+            <div class="space-y-2">
+                <label class="text-sm font-medium text-gray-300">
+                    Father's Name
+                </label>
+
+                <input
+                    type="text"
+                    v-model="form.father_name"
+                    class="form-input"
+                >
+
+                <p
+                    v-if="form.errors.father_name"
+                    class="text-xs text-rose-400"
+                >
+                    {{ form.errors.father_name }}
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-sm font-medium text-gray-300">
+                    Father's Contact
+                </label>
+
+                <input
+                    type="text"
+                    v-model="form.father_contact"
+                    class="form-input"
+                >
+
+                <p
+                    v-if="form.errors.father_contact"
+                    class="text-xs text-rose-400"
+                >
+                    {{ form.errors.father_contact }}
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Mother -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+            <div class="space-y-2">
+                <label class="text-sm font-medium text-gray-300">
+                    Mother's Name
+                </label>
+
+                <input
+                    type="text"
+                    v-model="form.mother_name"
+                    class="form-input"
+                >
+
+                <p
+                    v-if="form.errors.mother_name"
+                    class="text-xs text-rose-400"
+                >
+                    {{ form.errors.mother_name }}
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-sm font-medium text-gray-300">
+                    Mother's Contact
+                </label>
+
+                <input
+                    type="text"
+                    v-model="form.mother_contact"
+                    class="form-input"
+                >
+
+                <p
+                    v-if="form.errors.mother_contact"
+                    class="text-xs text-rose-400"
+                >
+                    {{ form.errors.mother_contact }}
+                </p>
+            </div>
+
+        </div>
+
     </div>
 </template>
+
+<style scoped>
+.form-input{
+    @apply w-full rounded-xl border border-slate-600 bg-nav-blue text-white placeholder:text-gray-500 px-4 py-3 text-sm transition;
+}
+
+.form-input:focus{
+    @apply outline-none border-sky-500 ring-2 ring-sky-500/20;
+}
+</style>

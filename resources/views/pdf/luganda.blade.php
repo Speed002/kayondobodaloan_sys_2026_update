@@ -310,7 +310,7 @@
                     </li>
                     <li style="margin-bottom:20px;">
                             <strong>1.4. ENSASULA:</strong>
-                            Omuguzi atandise ne Ugx. <span class="red-color">{{$loan->initial_deposit}}</span> nga entadikwa kukusasula ekiduka kino, oluvanyuma lw’okuwebwa ekiduka kino, omuguzi wa kusasula Ugx. <span class="red-color">{{$loan->weekly_deposit}}</span> buli wiiki obutassuka Sunday okumala wiiki <span class="red-color">{{$loan->total_weeks}}. </span> nga omugate gy’emyezi <span class="red-color">{{$loan->agreed_months}} </span>, okutandika nga <span class="red-color">{{ \Carbon\Carbon::parse($loan->starting_week)->isoFormat('Do MMMM YYYY') }}.</span> era nga guno gwemuwendo gw’ekiduka kino.
+                            Omuguzi atandise ne UGX. <span class="red-color">{{number_format($loan->initial_deposit, 2, '.', ',')}}</span> nga entadikwa kukusasula ekiduka kino, oluvanyuma lw’okuwebwa ekiduka kino, omuguzi wa kusasula UGX. <span class="red-color">{{number_format($loan->weekly_deposit, 2, '.', ',')}}</span> buli wiiki obutassuka Sunday okumala wiiki <span class="red-color">{{$loan->total_weeks}}. </span> nga omugate gy’emyezi <span class="red-color">{{$loan->agreed_months}} </span>, okutandika nga <span class="red-color">{{ \Carbon\Carbon::parse($loan->starting_week)->isoFormat('Do MMMM YYYY') }}.</span> era nga guno gwemuwendo gw’ekiduka kino.
                     </li>
                     <li>
                             <strong>1.6. OKUSASULA AMANGU:</strong> Omuguzi ayina eddembe okusasula sente ezisukka ezo ezirambikiddwa buli wiiki okumusobozesa okumalayo ebbanja lye amangu naawebwa obwanannyini ku e kiduka   eno. (Enkola eno ekubirizibwa).
@@ -386,7 +386,7 @@
         <div class="fifth-page">
             <ul style="list-style-type: none;">
                 <li class="red-color">
-                    4.3.5. Singa ebanga eriragaane liggwayo nga omuguzi aky’abanjibwa sente zona, wakuwa engassi (fine) yakusasula sente zino emirundi ebiri (x2). Okugeza singa aba abangibwa emitwalo kumi (Ugx. 100,000), wakusasula emitwalo abiri (Ugx. 200,000). Omuguzi wakuwebwa ebbanga egere okusasula sente zino. Mungeri endala, omuguzi wakusigala nga asasula sente zaburi wiiki nga engassi okutuusa lwanasasula nanyini ebanja ekadde erimubanjibwa endagano lweyagwerako.
+                    4.3.5. Singa ebanga eriragaane liggwayo nga omuguzi aky’abanjibwa sente zona, wakuwa engassi (fine) yakusasula sente zino emirundi ebiri (x2). Okugeza singa aba abangibwa emitwalo kumi (UGX. 100,000), wakusasula emitwalo abiri (UGX. 200,000). Omuguzi wakuwebwa ebbanga egere okusasula sente zino. Mungeri endala, omuguzi wakusigala nga asasula sente zaburi wiiki nga engassi okutuusa lwanasasula nanyini ebanja ekadde erimubanjibwa endagano lweyagwerako.
                 </li>
                 <li>
                     <p><strong>5.0 OBUVUNAYIZIBWA BW’OMUGUZI</strong></p>

@@ -1,51 +1,102 @@
 <script setup>
-import { Disclosure, DisclosurePanel, DisclosureButton } from '@headlessui/vue';
-import { PencilSquareIcon } from '@heroicons/vue/24/outline';
-import { useForm } from '@inertiajs/vue3'
+import { ref } from 'vue';
+import { PencilIcon, CheckIcon, XMarkIcon, TrashIcon } from '@heroicons/vue/24/outline';
+import { useForm, router } from '@inertiajs/vue3';
 
 const props = defineProps({
-    motor: Object
+    motor: Object,
+    client:Object
 });
 
 const fields = [
-    'registration','type', 'make', 'color', 'chasis', 'engine', 'condition', 'registered_names'
+    'registration',
+    'type',
+    'make',
+    'color',
+    'chasis',
+    'engine',
+    'condition',
+    'registered_names'
 ];
 
 const form = useForm(
-    Object.fromEntries(fields.map(field => [field, props.motor[0][field] ?? '']))
+    Object.fromEntries(
+        fields.map(field => [field, props.motor?.[field] ?? ''])
+    )
 );
 
-const updateInfo = (field) => {
-    form.patch(route('update.client.motor-info', [`${props.motor[0].id}`, `${field}`]), {
-        preserveScroll:true,
+const editingField = ref(null);
+
+const startEditing = (field) => {
+    form[field] = props.motor[field];
+    editingField.value = field;
+};
+
+const cancelEditing = () => {
+    editingField.value = null;
+};
+
+const saveEditing = (field) => {
+    form.patch(
+        route('update.client.motor-info', [props.motor.id, field]),
+        {
+            preserveScroll: true,
+            onSuccess: () => {
+                editingField.value = null;
+            }
+        }
+    );
+};
+
+const deleteMotor = () => {
+    router.delete(route('delete.cloned.document', props.motor.id), {
+        preserveScroll: true,
     })
 }
 </script>
 
 <template>
-    <div class="bg-transparent-dark rounded-md -space-y-2">
-        <Disclosure v-for="field in fields" :key="field" as="nav" v-slot="{ open }">
-            <div class="p-3 rounded-md space-y-3">
-                <div class="flex items-center justify-between hover:text-sky-500 hover:cursor-pointer">
-                    <p class="capitalize">{{ field }}: <small class="text-sky-500">{{ motor[0][field] }}</small></p>
-                    <DisclosureButton class="hover:text-sky-500 hover:cursor-pointer">
-                        <PencilSquareIcon class="block h-4 w-4" />
-                    </DisclosureButton>
-                </div>
-                <DisclosurePanel>
-                    <form v-on:submit.prevent="updateInfo(field)" class="space-y-2">
+    <!-- {{ client.motor.length }} -->
+    <div class="w-full space-y-4">
+        <p class="font-bold tracking-tight">
+            🚲 {{ motor?.registration }}
+        </p>
+        <div class="w-full h-[250px] overflow-y-auto font-sans bg-light-blue rounded-xl shadow-xl border border-slate-700/50">
+            <div v-for="field in fields" :key="field" class="group px-3 py-2 hover:bg-transparent-dark transition">
+                <label class="text-sm text-gray-400 capitalize">
+                    {{ field.replaceAll('_', ' ') }}
+                </label>
+                <div class="flex items-center gap-3 mt-1">
+                    <!-- Display -->
+                    <template v-if="editingField !== field">
+                        <span class="flex-1 font-semibold text-gray-100 text-sm">
+                            {{ motor[field] || '-' }}
+                        </span>
+                        <button @click="startEditing(field)" class="opacity-0 group-hover:opacity-100 transition">
+                            <PencilIcon class="w-4 h-4 text-sky-400"/>
+                        </button>
+                    </template>
+                    <!-- Edit -->
+                    <template v-else>
                         <input
                             type="text"
-                            class="flex-grow w-full text-gray-900 border-gray-300 text-sm rounded-sm"
                             v-model="form[field]"
+                            class="flex-1 rounded-md text-gray-900 text-sm"
                         />
-                        <div class="flex items-center justify-end space-x-6 text-sm">
-                            <button class="text-sky-500 hover:text-gray-50">Update</button>
-                            <DisclosureButton class="text-rose-700 hover:text-gray-50">cancel</DisclosureButton>
-                        </div>
-                    </form>
-                </DisclosurePanel>
+                        <button @click="saveEditing(field)">
+                            <CheckIcon class="w-5 h-5 text-green-400"/>
+                        </button>
+                        <button @click="cancelEditing">
+                            <XMarkIcon class="w-5 h-5 text-red-400"/>
+                        </button>
+                    </template>
+                </div>
             </div>
-        </Disclosure>
+        </div>
+        <button v-if="client.motor.length > 1" @click="deleteMotor()" class="flex items-center gap-3 text-red-600 text-sm">
+            <TrashIcon class="w-4 h-4"/>
+            Archive motorcycle
+        </button>
     </div>
 </template>
+

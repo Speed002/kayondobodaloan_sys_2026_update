@@ -12,11 +12,11 @@ class UpdateClientRefereeInfoController extends Controller
         $this->middleware(['auth']);
     }
 
-    public function __invoke(Request $request, $referee, $field){
+    public function __invoke(Request $request, Referee $referee, $field){
         //this function updates all the fields
-        $referee = Referee::find($referee);
         $referee->$field = $request->$field; //same as: $client->[name] = $request->[name]
         $referee->save();
+        cache()->forget("referee.{$referee->common_set_key}");
         return back()->with('toast', $field .' updated successfully');
     }
 }

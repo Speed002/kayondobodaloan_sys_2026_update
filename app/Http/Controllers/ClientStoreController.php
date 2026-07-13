@@ -72,6 +72,8 @@ class ClientStoreController extends Controller
             'agreement_place' => $request->agreement_place,
             'common_set_key' => $common_set_key
         ]);
+        // clear cache after creating so the next results will be okay
+        // cache()->forget("clients.{$search}.page.{$page}");
         return back()->with('toast', 'Client created successfully!');
     }
 

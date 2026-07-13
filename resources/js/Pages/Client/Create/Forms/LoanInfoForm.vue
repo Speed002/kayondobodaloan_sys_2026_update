@@ -1,4 +1,5 @@
 <script setup>
+import { BanknotesIcon } from '@heroicons/vue/24/outline'
 defineProps({
     form:Object
 })
@@ -6,64 +7,286 @@ defineProps({
 
 <template>
     <!-- Step 4 Fields (Financial Agreement) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-            <label for="initial_deposit">Initial Deposit</label>
-            <input type="number" v-model="form.initial_deposit" class="w-full text-gray-900 border-gray-300 text-sm rounded-md" min="0" placeholder="e.g., 123">
-            <div v-if="form.errors.initial_deposit" class="text-xs text-rose-600 mt-1">
-                {{ form.errors.initial_deposit }}
+
+    <div class="space-y-5">
+        <!-- Header -->
+        <div class="flex items-center gap-3 mb-4">
+            <div>
+                <h2 class="
+                    text-lg
+                    font-bold
+                    text-white
+                ">
+                    Financial Agreement
+                </h2>
+
+                <p class="text-md text-gray-400">
+                    Enter loan payment details and agreement information
+                </p>
             </div>
+
         </div>
-        <div>
-            <label for="weekly_deposit">Weekly Deposit</label>
-            <input type="number" v-model="form.weekly_deposit" class="w-full text-gray-900 border-gray-300 text-sm rounded-md" min="0" placeholder="e.g., 123">
-            <div v-if="form.errors.weekly_deposit" class="text-xs text-rose-600 mt-1">
-                {{ form.errors.weekly_deposit }}
+
+
+
+        <!-- Deposit Information -->
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+
+            <div class="space-y-2">
+
+                <label class="form-label">
+                    Initial Deposit
+                </label>
+
+
+                <input
+                    type="number"
+                    v-model="form.initial_deposit"
+                    min="0"
+                    placeholder="e.g., 500000"
+                    class="form-input"
+                >
+
+
+                <div 
+                    v-if="form.errors.initial_deposit"
+                    class="form-error"
+                >
+                    {{ form.errors.initial_deposit }}
+                </div>
+
+
             </div>
+
+
+
+
+            <div class="space-y-2">
+
+                <label class="form-label">
+                    Weekly Deposit
+                </label>
+
+
+                <input
+                    type="number"
+                    v-model="form.weekly_deposit"
+                    min="0"
+                    placeholder="e.g., 50000"
+                    class="form-input"
+                >
+
+
+                <div 
+                    v-if="form.errors.weekly_deposit"
+                    class="form-error"
+                >
+                    {{ form.errors.weekly_deposit }}
+                </div>
+
+
+            </div>
+
+
         </div>
+
+
+
+
+
+        <!-- Duration -->
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+
+            <div class="space-y-2">
+
+                <label class="form-label">
+                    Agreed Months
+                </label>
+
+
+                <input
+                    type="number"
+                    v-model="form.agreed_months"
+                    min="0"
+                    placeholder="e.g., 12"
+                    class="form-input"
+                >
+
+
+                <div 
+                    v-if="form.errors.agreed_months"
+                    class="form-error"
+                >
+                    {{ form.errors.agreed_months }}
+                </div>
+
+
+            </div>
+
+
+
+
+            <div class="space-y-2">
+
+                <label class="form-label">
+                    Total Weeks
+                </label>
+
+
+                <input
+                    type="number"
+                    v-model="form.total_weeks"
+                    min="0"
+                    placeholder="e.g., 52"
+                    class="form-input"
+                >
+
+
+                <div 
+                    v-if="form.errors.total_weeks"
+                    class="form-error"
+                >
+                    {{ form.errors.total_weeks }}
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <!-- Pricing -->
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+
+            <div class="space-y-2">
+
+                <label class="form-label">
+                    Selling Price
+                </label>
+
+
+                <input
+                    type="number"
+                    v-model="form.selling_price"
+                    min="0"
+                    placeholder="e.g., 5000000"
+                    class="form-input"
+                >
+
+
+                <div 
+                    v-if="form.errors.selling_price"
+                    class="form-error"
+                >
+                    {{ form.errors.selling_price }}
+                </div>
+
+
+            </div>
+
+
+
+
+            <div class="space-y-2">
+
+                <label class="form-label">
+                    Starting Week Date
+                </label>
+
+
+                <input
+                    type="date"
+                    v-model="form.starting_week_date"
+                    class="form-input"
+                >
+
+
+                <div 
+                    v-if="form.errors.starting_week_date"
+                    class="form-error"
+                >
+                    {{ form.errors.starting_week_date }}
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <!-- Agreement Place -->
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+
+            <div class="space-y-2">
+
+
+                <label class="form-label">
+                    Place of Agreement
+                </label>
+
+
+                <input
+                    type="text"
+                    v-model="form.agreement_place"
+                    placeholder="e.g., Kireka"
+                    class="form-input"
+                >
+
+
+                <div 
+                    v-if="form.errors.agreement_place"
+                    class="form-error"
+                >
+                    {{ form.errors.agreement_place }}
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-            <label for="agreed_months">Agreed Months</label>
-            <input type="number" v-model="form.agreed_months" class="w-full text-gray-900 border-gray-300 text-sm rounded-md" min="0" placeholder="e.g., 12">
-            <div v-if="form.errors.agreed_months" class="text-xs text-rose-600 mt-1">
-                {{ form.errors.agreed_months }}
-            </div>
-        </div>
-        <div>
-            <label for="total_weeks">Total Weeks</label>
-            <input type="number" v-model="form.total_weeks" class="w-full text-gray-900 border-gray-300 text-sm rounded-md" min="0" placeholder="e.g., 52">
-            <div v-if="form.errors.total_weeks" class="text-xs text-rose-600 mt-1">
-                {{ form.errors.total_weeks }}
-            </div>
-        </div>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-            <label for="selling_price">Selling Price</label>
-            <input type="number" v-model="form.selling_price" class="w-full text-gray-900 border-gray-300 text-sm rounded-md" min="0" placeholder="e.g., 50000">
-            <div v-if="form.errors.selling_price" class="text-xs text-rose-600 mt-1">
-                {{ form.errors.selling_price }}
-            </div>
-        </div>
-        <div>
-            <label for="starting_week">Date of Starting Week</label>
-            <input type="date" v-model="form.starting_week_date" class="w-full text-gray-900 border-gray-300 text-sm rounded-md">
-            <div v-if="form.errors.starting_week_date" class="text-xs text-rose-600 mt-1">
-                {{ form.errors.starting_week_date }}
-            </div>
-        </div>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-            <label for="agreement_place">Place of Agreement</label>
-            <input type="text" v-model="form.agreement_place" class="w-full text-gray-900 border-gray-300 text-sm rounded-md" placeholder="e.g., Kireka">
-            <div v-if="form.errors.agreement_place" class="text-xs text-rose-600 mt-1">
-                {{ form.errors.agreement_place }}
-            </div>
-        </div>
-    </div>
 </template>
+<style scoped>
+
+.form-label{
+    @apply text-sm text-gray-300 tracking-wide;
+}
+
+
+.form-input{
+    @apply w-full rounded-xl border border-slate-600 bg-nav-blue text-white placeholder:text-gray-500 px-4 py-3 text-sm transition;
+
+}
+
+
+.form-input:focus{
+    @apply border-sky-500 ring-1 ring-sky-500/30;
+}
+
+
+.form-error{
+    @apply text-xs text-rose-400 mt-1;
+}
+
+</style>

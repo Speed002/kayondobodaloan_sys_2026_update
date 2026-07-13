@@ -2,12 +2,25 @@
 import { router, usePage, Link } from '@inertiajs/vue3';
 import { reactive, ref, computed } from 'vue'
 import { createUpload } from '@mux/upchunk'
+import { ArrowUpOnSquareIcon } from '@heroicons/vue/20/solid';
 const props = defineProps({
     files:Object,
     client:Object
 })
-
+// console.log(props.client)
 const file = ref(null)
+
+const selectedFileName = ref('Select file to upload')
+
+const chooseFile = () => {
+    file.value.click()
+}
+
+const onFileSelected = (e) => {
+    if (e.target.files.length) {
+        selectedFileName.value = e.target.files[0].name
+    }
+}
 
 const initialState = {
     file: null,
@@ -27,7 +40,6 @@ const state = reactive({
 
 const cancel = () => {
     state.uploader.abort()
-    state.reset()
 }
 
 
@@ -62,6 +74,11 @@ const UploadFile = () => {
 
     state.uploader.on('success', () => {
         state.reset()
+        // Reset the hidden file input
+        file.value.value = ''
+
+        // Reset the displayed filename
+        selectedFileName.value = 'Select file to upload'
 
         router.reload({
             only: ['files'],
@@ -76,12 +93,24 @@ const UploadFile = () => {
 
 </script>
 <template >
-    <div class="space-y-3">
-        <h2 class="text-sm">Upload and download client files here</h2>
+    <div class="w-full space-y-4">
+        <!-- {{ files }} -->
+        <h2 class="text-md font-bold tracking-tight">Upload and download client files here</h2>
         <form v-on:submit.prevent="UploadFile" class="flex flex-col space-y-3 border border-dashed border-sky-500 p-2 rounded-md">
-            <div class="flex items-center justify-between gap-1 ">
-                <input class="flex-grow p-2 rounded-md border border-gray-300 bg-white text-gray-500 overflow-hidden whitespace-nowrap w-40" type="file" name="file" ref="file" placeholder="Upload a file">
-                <button type="submit" class="bg-nav-blue rounded-md text-gray-300 text-sm p-2">
+            <div class="flex items-center gap-2">
+                <input ref="file" type="file" class="hidden" @change="onFileSelected">
+                <button
+                    type="button"
+                    @click="chooseFile"
+                    class="flex-1 rounded-md p-2 flex items-center gap-2 text-sm text-gray-400 hover:border-sky-500 hover:text-sky-500"
+                >
+                    <ArrowUpOnSquareIcon class="h-5 w-5"/>
+                    <span class="truncate">
+                        {{ selectedFileName }}
+                    </span>
+                </button>
+
+                <button type="submit" class="bg-nav-blue rounded-md px-4 py-2 text-sm text-gray-300 hover:bg-transparent-dark">
                     Upload
                 </button>
             </div>
@@ -91,10 +120,10 @@ const UploadFile = () => {
                 </div>
                 <div class="flex items-center justify-between">
                     <div class="flex items-center space-x-2">
-                        <button class="text-sm text-sky-500" v-if="!state.uploader.paused" v-on:click="state.uploader.pause()">Pause</button>
-                        <button class="text-sm text-sky-500" v-if="state.uploader.paused" v-on:click="state.uploader.resume()">Resume</button>
+                        <button type="button" class="text-sm text-sky-500" v-if="!state.uploader.paused" v-on:click="state.uploader.pause()">Pause</button>
+                        <button type="button" class="text-sm text-sky-500" v-if="state.uploader.paused" v-on:click="state.uploader.resume()">Resume</button>
 
-                        <button class="text-sm text-sky-500" v-on:click="cancel">Cancel</button>
+                        <button type="button" class="text-sm text-sky-500" v-on:click="cancel">Cancel</button>
                     </div>
                     <div class="text-sm">
                         {{ state.formattedProgress }}%
@@ -105,8 +134,8 @@ const UploadFile = () => {
                 </div>
             </div>
         </form>
-        <div v-if="files.length" class="bg-transparent-dark p-3 rounded-md">
-            <div v-for="file in files" v-bind:key="file.id">
+        <div v-if="files.length" class="w-full h-[250px] overflow-y-auto bg-light-blue rounded-xl shadow-xl border border-slate-700/50 p-3">
+            <div v-for="file in files" :key="file.id" class="p-2 border-b border-gray-600 last:border-b-0">
                 <div class="flex items-center justify-between">
                     <span>{{ file.file_path.slice(0, 30) }}{{ file.file_path.length > 30 ? '...' : '' }}</span>
                     <a :href="route('files.download', file.id)" class="text-sm text-sky-500">

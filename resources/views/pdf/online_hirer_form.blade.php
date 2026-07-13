@@ -162,15 +162,15 @@
                   </tr>
                   <tr>
                     <td>Selling Price</td>
-                    <td>{{$loan->selling_price}}/=</td>
+                    <td>UGX {{number_format($loan->selling_price, 2, '.', ',')}}/=</td>
                   </tr>
                   <tr>
                     <td>Initial Deposit</td>
-                    <td>{{$loan->initial_deposit}}/=</td>
+                    <td>UGX {{number_format($loan->initial_deposit, 2, '.', ',')}}/=</td>
                   </tr>
                   <tr>
                     <td>Weekly Deposit</td>
-                    <td>{{$loan->weekly_deposit}}/=</td>
+                    <td>UGX {{number_format($loan->weekly_deposit, 2, '.', ',')}}/=</td>
                   </tr>
                   <tr>
                     <td>Agreed Months</td>

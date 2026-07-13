@@ -65,7 +65,7 @@
             <p>Buyer NIN Number: <span class="blue-color">{{$client->nin}}</span></p>
         </div>
         <div>
-            <p>The Seller Mr. Kayondo Tonny on behalf of Kayondo Boda Loans Co.Ltd confirms that buyer <span class="blue-color">{{$client->name}}</span> has fully completed the hire purchase of the above property at an agreed total cost of <span class="blue-color">Ugx. {{$loan->selling_price}}/=</span> paid through in a period of <span class="blue-color">{{$loan->agreed_months}} months</span> and any penalties as agreed on in the hire purchase agreement between the two parties. The seller hereby agrees to transfer its ownership and full responsibility to the buyer.</p>
+            <p>The Seller Mr. Kayondo Tonny on behalf of Kayondo Boda Loans Co.Ltd confirms that buyer <span class="blue-color">{{$client->name}}</span> has fully completed the hire purchase of the above property at an agreed total cost of <span class="blue-color">UGX. {{number_format($loan->selling_price, 2, '.', ',')}}/=</span> paid through in a period of <span class="blue-color">{{$loan->agreed_months}} months</span> and any penalties as agreed on in the hire purchase agreement between the two parties. The seller hereby agrees to transfer its ownership and full responsibility to the buyer.</p>
         </div>
         <div>
             <p>Buyer: <span class="blue-color">{{$client->name}}</span></p>

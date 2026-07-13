@@ -28,27 +28,53 @@ const photoPreview = computed(() => {
 })
 </script>
 <template>
-    <div>
-        <h2 class="font-bold text-gray-300">Profile information</h2>
-        <form class="mt-10 space-y-6" v-on:submit.prevent="submit">
-            <div>
-                <label for="email" class="text-sm font-medium text-gray-300">Email</label>
-                <div class="mt-2">
-                    <input type="text" id="email" class="w-full py-2 text-gray-900 border-gray-300 text-sm rounded-md" v-model="form.email">
-                    <div v-if="form.errors.email" class="text-sm text-red-500 mt-2">
-                        {{ form.errors.email }}
-                    </div>
-                </div>
+
+<div class=" bg-light-blue rounded-2xl border border-slate-700/50 shadow-xl p-6">
+    <div class=" border-b border-slate-700/50 pb-4 mb-6">
+        <h2 class=" text-lg font-bold text-white">
+            Profile Information
+        </h2>
+        <p class=" text-sm text-gray-400 mt-1">
+            Update your account details and personal information.
+        </p>
+    </div>
+
+    <form class="space-y-6" @submit.prevent="submit">
+        <!-- Email -->
+        <div class="space-y-2">
+            <label for="email" class=" text-xs font-semibold text-gray-300 tracking-wide">
+                Email Address
+            </label>
+            <input type="email" id="email" v-model="form.email" class=" w-full bg-nav-blue text-gray-100 placeholder-gray-500 border border-slate-600 rounded-xl px-4 py-3 text-sm outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-500/30">
+            <p v-if="form.errors.email" class=" text-xs text-rose-400">
+                {{ form.errors.email }}
+            </p>
+        </div>
+        <!-- Name -->
+        <div class="space-y-2">
+            <label for="name" class=" text-xs font-semibold text-gray-300 tracking-wide">
+                Full Name
+            </label>
+            <input type="text" id="name" v-model="form.name" class=" w-full bg-nav-blue text-gray-100 placeholder-gray-500 border border-slate-600 rounded-xl px-4 py-3 text-sm outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-500/30">
+            <p v-if="form.errors.name" class=" text-xs text-rose-400">
+                {{ form.errors.name }}
+            </p>
+        </div>
+        <!-- Profile Picture Placeholder -->
+        <div class=" flex items-center gap-4 bg-nav-blue rounded-xl p-4 border border-slate-700">
+            <div class=" h-14 w-14 rounded-full bg-slate-700 flex items-center justify-center text-sky-400 font-bold text-lg">
+                {{ form.name?.charAt(0) }}
             </div>
             <div>
-                <label for="name" class="text-sm font-medium text-gray-300">Name</label>
-                <div class="mt-2">
-                    <input type="text" id="name" class="w-full py-2 text-gray-900 border-gray-300 text-sm rounded-md" v-model="form.name">
-                    <div v-if="form.errors.name" class="text-sm text-red-500 mt-2">
-                        {{ form.errors.name }}
-                    </div>
-                </div>
+                <p class=" text-sm font-semibold text-white">
+                    Profile Account
+                </p>
+                <p class=" text-xs text-gray-400">
+                    Your account information is kept secure.
+                </p>
             </div>
+        </div>
+
             <!-- <div>
                 <label for="photo" class="text-sm font-medium text-gray-300">Profile photo</label>
                 <div class="flex mt-2 items-center space-x-3">
@@ -63,12 +89,17 @@ const photoPreview = computed(() => {
                     </div>
                 </div>
             </div> -->
-            <div>
-                <button type="submit" class="flex w-full justify-center bg-sky-500 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50 rounded-sm" :disabled="form.processing">
-                    Update
-                </button>
-            </div>
-        </form>
-    </div>
-    <Head title="Profile information" />
+
+        <!-- Submit -->
+        <button type="submit" :disabled="form.processing" class=" w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold shadow-lg shadow-sky-900/30 transition disabled:opacity-50 disabled:cursor-not-allowed">
+            <span v-if="form.processing">
+                Updating...
+            </span>
+            <span v-else>
+                Update Profile
+            </span>
+        </button>
+    </form>
+</div>
+<Head title="Profile information"/>
 </template>

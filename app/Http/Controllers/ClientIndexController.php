@@ -14,20 +14,29 @@ class ClientIndexController extends Controller
     }
     public function __invoke(Request $request)
     {
-        $query = Client::with(['motor', 'referee', 'loan']);
-
-        if ($request->has('search')) {
-            $query->where('name', 'like', '%' . $request->search . '%');
-        }
-
-        // Reset to page 1 if searching
+        $search = $request->input('search', '');
         $page = $request->has('search') ? 1 : $request->input('page', 1);
+        // clear the cache
+        cache()->flush();
 
-        $clients = $query->paginate(12, ['*'], 'page', $page); // Force page reset if searching
+        $clients = cache()->remember(
+            "clients.{$search}.page.{$page}",
+            now()->addMinutes(10),
+            function () use ($search, $page) {
+                $query = Client::latest()->with(['motor', 'referee', 'loan', 'files'])->select('id', 'name', 'profile_photo_path');
 
+                if ($search) {
+                    $query->whereRaw('LOWER(name) LIKE ?', ['%' . strtolower($search) . '%']);
+                }
+
+                return $query->paginate(12, ['*'], 'page', $page);
+            }
+        );
+        // abort(429);
+        // dd($clients);
         return inertia()->render('Client/Clients', [
-            'query' => (object) $request->query(),
-            'clients' => ClientResource::collection($clients)->response()->getData(true)
+            'clients' => ClientResource::collection($clients),
+            'search' => $search
         ]);
     }
 

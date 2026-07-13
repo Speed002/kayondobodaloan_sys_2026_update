@@ -2,7 +2,7 @@
 import { 
     UserCircleIcon, 
     BanknotesIcon, 
-    UsersIcon, 
+    UsersIcon,  
     TruckIcon, 
     DocumentArrowDownIcon, 
     InformationCircleIcon, 
@@ -66,14 +66,8 @@ onMounted(() => {
 
 <template>
     <div class="md:space-y-6 sm:space-y-3 space-y-2 w-full">
-        <h4 class="text-sm text-gray-300 md:text-xs sm:text-xs font-semibold flex items-center gap-1">
-           <UserCircleIcon class="h-6 w-6" /> 
-           {{ client.name }}
-        </h4>
-
         <!-- Scrollable area with arrows -->
         <div class="relative w-full">
-            
             <!-- Left Arrow -->
             <button
                 v-if="showLeftArrow"
@@ -89,72 +83,72 @@ onMounted(() => {
                 class="overflow-x-auto pb-4 md:pb-0 scrollbar-hide scroll-smooth"
                 @scroll="checkScroll"
             >
-                <div class="flex md:flex-col flex-nowrap gap-2 md:gap-3 min-w-max md:min-w-0">
+                <div class="flex md:flex-col flex-nowrap gap-3 min-w-max md:min-w-0 font-semibold">
                     
                     <button
                         @click="emit('update:info', 2)"
-                        class="flex-shrink-0 hover:bg-transparent-dark px-4 py-2.5 text-sm tracking-tighter rounded-md flex items-center whitespace-nowrap transition-colors snap-start"
-                        :class="{'bg-transparent-dark': info === 2}"
+                                    class="flex-shrink-0 hover:text-blue-300 text-sm tracking-tighter flex items-center whitespace-nowrap transition-colors snap-start"
+                                    :class="{'text-blue-300': info === 2}"
                     >
-                        <TruckIcon class="h-4 w-4 mr-1.5" />
+                        <TruckIcon class="h-4 w-4 mr-1.5 md:hidden" />
                         <span class="md:hidden text-xs">Motor</span>
                         <span class="hidden md:inline">Motor information</span>
                     </button>
 
                     <button
                         @click="emit('update:info', 3)"
-                        class="flex-shrink-0 hover:bg-transparent-dark px-4 py-2.5 text-sm tracking-tighter rounded-md flex items-center whitespace-nowrap transition-colors snap-start"
-                        :class="{'bg-transparent-dark': info === 3}"
+                        class="flex-shrink-0 hover:text-blue-300 text-sm tracking-tighter rounded-md flex items-center whitespace-nowrap transition-colors snap-start"
+                        :class="{'text-blue-300': info === 3}"
                     >
-                        <UsersIcon class="h-4 w-4 mr-1.5" />
+                        <UsersIcon class="h-4 w-4 mr-1.5 md:hidden" />
                         <span class="md:hidden text-xs">Referees</span>
                         <span class="hidden md:inline">Referee information</span>
                     </button>
 
                     <button
                         @click="emit('update:info', 4)"
-                        class="flex-shrink-0 hover:bg-transparent-dark px-4 py-2.5 text-sm tracking-tighter rounded-md flex items-center whitespace-nowrap transition-colors snap-start"
-                        :class="{'bg-transparent-dark': info === 4}"
+                        class="flex-shrink-0 hover:text-blue-300 text-sm tracking-tighter flex items-center whitespace-nowrap transition-colors snap-start"
+                        :class="{'text-blue-300': info === 4}"
                     >
-                        <BanknotesIcon class="h-4 w-4 mr-1.5" />
+                        <BanknotesIcon class="h-4 w-4 mr-1.5 md:hidden" />
                         <span class="md:hidden text-xs">Loan</span>
                         <span class="hidden md:inline">Loan information</span>
                     </button>
 
                     <button
                         @click="emit('update:info', 5)"
-                        class="flex-shrink-0 hover:bg-transparent-dark px-4 py-2.5 text-sm tracking-tighter rounded-md flex items-center whitespace-nowrap transition-colors snap-start"
-                        :class="{'bg-transparent-dark': info === 5}"
+                        class="flex-shrink-0 hover:text-blue-300 text-sm tracking-tighter flex items-center whitespace-nowrap transition-colors snap-start"
+                        :class="{'text-blue-300': info === 5}"
                     >
-                        <DocumentArrowDownIcon class="h-4 w-4 mr-1.5" />
+                        <DocumentArrowDownIcon class="h-4 w-4 mr-1.5 md:hidden" />
                         <span class="md:hidden text-xs">PDFs</span>
                         <span class="hidden md:inline">PDF Downloads</span>
                     </button>
 
                     <button
                         @click="emit('update:info', 6)"
-                        class="flex-shrink-0 hover:bg-transparent-dark px-4 py-2.5 text-sm tracking-tighter rounded-md flex items-center whitespace-nowrap transition-colors snap-start"
-                        :class="{'bg-transparent-dark': info === 6}"
+                        class="flex-shrink-0 hover:text-blue-300 text-sm tracking-tighter flex items-center whitespace-nowrap transition-colors snap-start"
+                        :class="{'text-blue-300': info === 6}"
                     >
-                        <InformationCircleIcon class="h-4 w-4 mr-1.5" />
+                        <InformationCircleIcon class="h-4 w-4 mr-1.5 md:hidden" />
                         <span class="md:hidden text-xs">Files</span>
                         <span class="hidden md:inline">Client Files</span>
                     </button>
 
                     <button
                         @click="emit('update:info', 1)"
-                        class="flex-shrink-0 hover:bg-transparent-dark px-4 py-2.5 text-sm tracking-tighter rounded-md flex items-center whitespace-nowrap transition-colors snap-start"
-                        :class="{'bg-transparent-dark': info === 1}"
+                        class="flex-shrink-0 hover:text-blue-300 text-sm tracking-tighter rounded-md flex items-center whitespace-nowrap transition-colors snap-start"
+                        :class="{'text-blue-300': info === 1}"
                     >
-                        <UserCircleIcon class="h-4 w-4 mr-1.5" />
+                        <UserCircleIcon class="h-4 w-4 mr-1.5 md:hidden" />
                         <span class="md:hidden text-xs">Personal</span>
                         <span class="hidden md:inline">Personal info</span>
                     </button>
 
                     <Link
                         :href="route('delete.client.index', client.id)"
-                        class="flex-shrink-0 hover:bg-transparent-dark px-4 py-2.5 text-sm tracking-tighter rounded-md flex items-center whitespace-nowrap transition-colors snap-start"
-                        :class="{'bg-transparent-dark': info === 1}"
+                        class="flex-shrink-0 hover:text-blue-300 text-sm tracking-tighter rounded-md flex items-center whitespace-nowrap transition-colors snap-start"
+                        :class="{'text-blue-300': info === 1}"
                     >
                         <span class="md:hidden text-xs">
                             <TrashIcon class="h-4 w-4 text-rose-600" />
@@ -176,6 +170,7 @@ onMounted(() => {
                 <ChevronRightIcon class="h-5 w-5" />
             </button>
         </div>
+        
     </div>
 </template>
 

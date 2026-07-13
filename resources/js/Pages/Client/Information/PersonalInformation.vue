@@ -1,6 +1,6 @@
 <script setup>
-import { Disclosure, DisclosurePanel, DisclosureButton } from '@headlessui/vue';
-import { PencilSquareIcon } from '@heroicons/vue/24/outline';
+import { ref } from 'vue';
+import { PencilIcon, CheckIcon, XMarkIcon } from '@heroicons/vue/24/outline';
 import { useForm } from '@inertiajs/vue3'
 
 const props = defineProps({ client: Object });
@@ -23,38 +23,75 @@ const form = useForm(
     Object.fromEntries(fields.map(field => [field.key, props.client[field.key] ?? '']))
 );
 
-const updateInfo = (field) => {
-    form.patch(route('update.client.personal-info', [`${props.client.id}`, `${field}`]), {
-        preserveScroll:true,
-    })
-}
+const editingField = ref(null);
+
+const startEditing = (field) => {
+    form[field] = props.client[field];
+    editingField.value = field;
+};
+
+const cancelEditing = () => {
+    editingField.value = null;
+};
+
+const saveEditing = (field) => {
+    form.patch(
+        route('update.client.personal-info', [props.client.id, field]),
+        {
+            preserveScroll: true,
+            onSuccess: () => {
+                editingField.value = null;
+            }
+        }
+    );
+};
 </script>
 
 <template>
-    <p class="mb-3 text-sm">Personal information:</p>
-    <div class="bg-transparent-dark rounded-md -space-y-2">
-        <Disclosure v-for="field in fields" :key="field.key" as="nav" v-slot="{ open }">
-            <div class="p-3 rounded-md space-y-3">
-                <div class="flex items-center justify-between hover:text-sky-500 hover:cursor-pointer">
-                    <p>{{ field.label }}: <small class="text-sky-500">{{ client[field.key] }}</small></p>
-                    <DisclosureButton class="hover:text-sky-500 hover:cursor-pointer">
-                        <PencilSquareIcon class="block h-4 w-4" />
-                    </DisclosureButton>
+    <div class="w-full space-y-4">
+        <p class="font-bold tracking-tight">Personal information:</p>
+        <div class="w-full h-[250px] overflow-y-auto font-sans bg-light-blue rounded-xl shadow-xl border border-slate-700/50">
+            <div v-for="field in fields" :key="field.key" class="group px-3 py-2 hover:bg-transparent-dark transition">
+                <div class="py-0">
+                    <label class="text-sm text-gray-400">
+                        {{ field.label }}
+                    </label>
+                    <div class="flex items-center gap-3 mt-1 text-sm">
+                        <!-- Display -->
+                        <template v-if="editingField !== field.key">
+                            <span class="flex-1 font-semibold text-gray-100">
+                                {{ client[field.key] || '-' }}
+                            </span>
+                            <button
+                                @click="startEditing(field.key)"
+                                class="opacity-0 group-hover:opacity-100 transition"
+                            >
+                                <PencilIcon class="w-4 h-4 text-sky-400"/>
+                            </button>
+                        </template>
+                        <!-- Edit -->
+                        <template v-else>
+                            <input
+                                :type="field.type"
+                                v-model="form[field.key]"
+                                class="flex-1 rounded-md text-gray-900 text-sm"
+                            />
+                            <button @click="saveEditing(field.key)">
+                                <CheckIcon class="w-5 h-5 text-green-400"/>
+                            </button>
+                            <button @click="cancelEditing">
+                                <XMarkIcon class="w-5 h-5 text-red-400"/>
+                            </button>
+                        </template>
+                    </div>
                 </div>
-                <DisclosurePanel>
-                    <form v-on:submit.prevent="updateInfo(field.key)" class="space-y-2">
-                        <input
-                            :type="field.type"
-                            class="flex-grow w-full text-gray-900 border-gray-300 text-sm rounded-sm"
-                            v-model="form[field.key]"
-                        >
-                        <div class="flex items-center justify-end space-x-6 text-sm">
-                            <button class="text-sky-500 hover:text-gray-50">Update</button>
-                            <DisclosureButton class="text-rose-700 hover:text-gray-50">Cancel</DisclosureButton>
-                        </div>
-                    </form>
-                </DisclosurePanel>
             </div>
-        </Disclosure>
+        </div>
     </div>
 </template>
+
+<style>
+.bg-light-blue{
+    background-color: #1c374d;
+}
+</style>

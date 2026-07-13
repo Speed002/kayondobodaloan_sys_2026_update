@@ -1,5 +1,5 @@
 <script setup>
-import { ArrowDownIcon } from '@heroicons/vue/24/outline';
+// import { ArrowDownIcon } from '@heroicons/vue/24/outline';
 
 defineProps({
     client:Object,
@@ -10,24 +10,25 @@ defineProps({
 </script>
 
 <template>
-    <p class="mb-3 text-sm">PDF Downloads for <span class="text-sky-500">{{motor[0].registration}}</span></p>
-    <div v-if="motor.length" class="bg-transparent-dark rounded-md -space-y-2 p-5 text-sm space-y-3 flex flex-col">
-        <span>Click to download</span>
-        <a :href="route('english.document', motor[0].id)" class="bg-nav-blue w-fit p-1 rounded-md tracking-tight shadow-lg flex items-center hover:bg-transparent-dark">
-            <ArrowDownIcon class="h-3 w-3 text-sky-500"/>
-            English Agreement
-        </a>
-        <a :href="route('luganda.document', motor[0].id)" class="bg-nav-blue w-fit p-1 rounded-md tracking-tight shadow-lg flex items-center shadow-lg flex items-center hover:bg-transparent-dark">
-            <ArrowDownIcon class="h-3 w-3 text-sky-500"/>
-            Luganda Agreement
-        </a>
-        <a :href="route('take-over.document', motor[0].id)" class="bg-nav-blue w-fit p-1 rounded-md tracking-tight shadow-lg flex items-center shadow-lg flex items-center hover:bg-transparent-dark">
-            <ArrowDownIcon class="h-3 w-3 text-sky-500"/>
-            Take-Over Form
-        </a>
-        <a :href="route('online-hirer-form.document', motor[0].id)" class="bg-nav-blue w-fit p-1 rounded-md tracking-tight shadow-lg flex items-center shadow-lg flex items-center hover:bg-transparent-dark">
-            <ArrowDownIcon class="h-3 w-3 text-sky-500"/>
-            Online-Hirer Form
-        </a>
+    <div class="w-full space-y-4">  
+        <p class="mb-3 text-sm font-bold">📄 PDF Downloads for <span class="text-sky-500">{{motor.registration}}</span> (click to download)</p>
+        <div class="md:w-full h-[250px] overflow-y-auto bg-light-blue rounded-xl shadow-xl border border-slate-700/50 -space-y-2 flex flex-col gap-4 p-3 text-sm">
+            <a :href="route('english.document', motor.id)" class="bg-nav-blue w-fit px-2 py-2 rounded-md tracking-tight shadow-lg flex items-center hover:bg-transparent-dark">
+                📄
+                English Agreement
+            </a>
+            <a :href="route('luganda.document', motor.id)" class="bg-nav-blue w-fit px-2 py-2 rounded-md tracking-tight shadow-lg flex items-center shadow-lg flex items-center hover:bg-transparent-dark">
+                 📄
+                Luganda Agreement
+            </a>
+            <a :href="route('take-over.document', motor.id)" class="bg-nav-blue w-fit px-2 py-2 rounded-md tracking-tight shadow-lg flex items-center shadow-lg flex items-center hover:bg-transparent-dark">
+                 📄
+                Take-Over Form
+            </a>
+            <a :href="route('online-hirer-form.document', motor.id)" class="bg-nav-blue w-fit px-2 py-2 rounded-md tracking-tight shadow-lg flex items-center shadow-lg flex items-center hover:bg-transparent-dark">
+                 📄
+                Online-Hirer Form
+            </a>
+        </div>
     </div>
 </template>

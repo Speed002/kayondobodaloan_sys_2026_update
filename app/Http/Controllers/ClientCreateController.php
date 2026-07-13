@@ -10,8 +10,7 @@ class ClientCreateController extends Controller
     {
         $this->middleware(['auth']);
     }
-    public function __invoke()
-    {
-        return inertia()->render('Client/Create');
+    public function index(){
+       return inertia()->render('Client/Create');
     }
 }

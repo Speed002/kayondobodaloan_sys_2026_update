@@ -36,6 +36,10 @@ class FileStoreController extends Controller
         }
 
         $save->handler();
+
+        // clean cache after file upload
+         cache()->forget('single_client' . $client->id);
+        
     }
 
     protected function storeFile(Request $request, UploadedFile $file, $client)

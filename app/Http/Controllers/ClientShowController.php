@@ -13,28 +13,19 @@ class ClientShowController extends Controller
     {
         $this->middleware(['auth']);
     }
-    public function __invoke(Request $request, Client $client, $key = null)
+    public function __invoke(Request $request, Client $client)
     {
-        if($key){
-            $common_key = $key;
-        }
-        // client files
-
-        // Load relationships normally
-        $client->load(['motor', 'loan', 'referee']);
-        // Apply filtering only if key is provided
-        $filteredMotor = $key ? $client->motor()->where('common_set_key', $key)->get() : $client->motor;
-        $filteredLoan = $key ? $client->loan()->where('common_set_key', $key)->get() : $client->loan;
-        $filteredReferee = $key ? $client->referee()->where('common_set_key', $key)->get() : $client->referee;
+        $s_client = cache()->remember('single_client' . $client->id , 60*60 , function() use ($client){
+            return $client->load(['motor', 'loan', 'referee', 'files']);
+        }); 
+        // $s_client = $client->load(['motor', 'loan', 'referee', 'files']);
+        // dd(number_format(1200000, 2, '.', ','));
         return inertia()->render('Client/Client', [
-            'client' => ClientResource::make($client), // Keep the full client resource
-            'filtered_motor' => $filteredMotor,
-            'filtered_loan' => $filteredLoan,
-            'filtered_referee' => $filteredReferee,
-            'common_key' => $common_key ?? '',
-            'files' => $client->files()->get()
+            'client' => ClientResource::make($s_client), // Keep the full client resource
+            'motor'   => $s_client->motor,
+            'loan'    => $s_client->loan,
+            'referee' => $s_client->referee,
+            'files' => $s_client->files
         ]);
     }
-
-
 }

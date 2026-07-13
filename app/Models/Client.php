@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class Client extends Model
 {
@@ -22,7 +23,20 @@ class Client extends Model
         'father_contact',
         'mother_name',
         'mother_contact',
+        'profile_photo_path'
     ];
+
+    
+    protected $appends = ['avatar_url'];
+
+    public function getAvatarUrlAttribute()
+    {
+        if ($this->profile_photo_path) {
+            return Storage::url($this->profile_photo_path);
+        }
+
+        return "https://ui-avatars.com/api/?name=" . urlencode($this->name);
+    }
 
     public function motor(){
         return $this->hasMany(Motor::class);

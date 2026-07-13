@@ -15,41 +15,208 @@ const submit = () => {
 }
 </script>
 <template>
-    <div>
-        <h2 class="font-bold text-gray-300">Change password</h2>
-        <form class="mt-10 space-y-6" v-on:submit.prevent="submit">
-            <div>
-                <label for="current_password" class="text-sm font-medium text-gray-300">Current password</label>
-                <div class="mt-2">
-                    <input type="password" id="current_password" class="w-full py-2 text-gray-900 border-gray-300 text-sm rounded-md" v-model="form.current_password">
-                    <div v-if="form.errors.current_password" class="text-sm text-red-500 mt-2">
-                        {{ form.errors.current_password }}
-                    </div>
+    <div class="bg-light-blue rounded-2xl border border-slate-700/40 shadow-xl p-6">
+
+        <!-- Header -->
+        <div class="border-b border-slate-700 pb-4 mb-6">
+
+            <h2 class="text-lg font-semibold text-white flex items-center gap-2">
+                Change Password
+            </h2>
+
+            <p class="text-sm text-gray-400 mt-1">
+                Update your account password to keep your account secure.
+            </p>
+
+        </div>
+
+
+        <form 
+            class="space-y-5"
+            @submit.prevent="submit"
+        >
+
+
+            <!-- Current Password -->
+            <div class="space-y-2">
+
+                <label 
+                    for="current_password"
+                    class="text-sm font-medium text-gray-300"
+                >
+                    Current Password
+                </label>
+
+
+                <input
+                    type="password"
+                    id="current_password"
+                    v-model="form.current_password"
+                    placeholder="Enter current password"
+                    class="
+                        w-full
+                        px-4
+                        py-2.5
+                        rounded-lg
+                        bg-transparent-dark
+                        border
+                        border-slate-600
+                        text-gray-200
+                        text-sm
+                        outline-none
+                        transition
+                        focus:border-sky-500
+                        focus:ring-1
+                        focus:ring-sky-500
+                    "
+                >
+
+
+                <div 
+                    v-if="form.errors.current_password"
+                    class="text-xs text-rose-400 mt-1"
+                >
+                    {{ form.errors.current_password }}
                 </div>
+
             </div>
-            <div>
-                <label for="password" class="text-sm font-medium text-gray-300">Password</label>
-                <div class="mt-2">
-                    <input type="password" id="password" class="w-full py-2 text-gray-900 border-gray-300 text-sm rounded-md" v-model="form.password">
-                    <div v-if="form.errors.password" class="text-sm text-red-500 mt-2">
-                        {{ form.errors.password }}
-                    </div>
+
+
+
+            <!-- New Password -->
+            <div class="space-y-2">
+
+                <label 
+                    for="password"
+                    class="text-sm font-medium text-gray-300"
+                >
+                    New Password
+                </label>
+
+
+                <input
+                    type="password"
+                    id="password"
+                    v-model="form.password"
+                    placeholder="Enter new password"
+                    class="
+                        w-full
+                        px-4
+                        py-2.5
+                        rounded-lg
+                        bg-transparent-dark
+                        border
+                        border-slate-600
+                        text-gray-200
+                        text-sm
+                        outline-none
+                        transition
+                        focus:border-sky-500
+                        focus:ring-1
+                        focus:ring-sky-500
+                    "
+                >
+
+
+                <div 
+                    v-if="form.errors.password"
+                    class="text-xs text-rose-400 mt-1"
+                >
+                    {{ form.errors.password }}
                 </div>
+
             </div>
-            <div>
-                <label for="password_confirmation" class="text-sm font-medium text-gray-300">Confirm password</label>
-                <div class="mt-2">
-                    <input type="password" id="password_confirmation" class="w-full py-2 text-gray-900 border-gray-300 text-sm rounded-md" v-model="form.password_confirmation">
-                    <div v-if="form.errors.password_confirmation" class="text-sm text-red-500 mt-2">
-                        {{ form.errors.password_confirmation }}
-                    </div>
+
+
+
+
+            <!-- Confirm Password -->
+            <div class="space-y-2">
+
+                <label 
+                    for="password_confirmation"
+                    class="text-sm font-medium text-gray-300"
+                >
+                    Confirm Password
+                </label>
+
+
+                <input
+                    type="password"
+                    id="password_confirmation"
+                    v-model="form.password_confirmation"
+                    placeholder="Confirm new password"
+                    class="
+                        w-full
+                        px-4
+                        py-2.5
+                        rounded-lg
+                        bg-transparent-dark
+                        border
+                        border-slate-600
+                        text-gray-200
+                        text-sm
+                        outline-none
+                        transition
+                        focus:border-sky-500
+                        focus:ring-1
+                        focus:ring-sky-500
+                    "
+                >
+
+
+                <div 
+                    v-if="form.errors.password_confirmation"
+                    class="text-xs text-rose-400 mt-1"
+                >
+                    {{ form.errors.password_confirmation }}
                 </div>
+
             </div>
-            <div>
-                <button type="submit" class="flex w-full justify-center bg-sky-500 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50 rounded-sm" :disabled="form.processing">
-                    Change password
+
+
+
+
+            <!-- Submit -->
+            <div class="pt-3">
+
+                <button
+                    type="submit"
+                    :disabled="form.processing"
+                    class="
+                        w-full
+                        flex
+                        justify-center
+                        items-center
+                        gap-2
+                        bg-sky-600
+                        hover:bg-sky-500
+                        text-white
+                        py-2.5
+                        rounded-lg
+                        text-sm
+                        font-semibold
+                        transition
+                        shadow-lg
+                        shadow-sky-900/30
+                        disabled:opacity-50
+                    "
+                >
+
+                    <span v-if="form.processing">
+                        Updating...
+                    </span>
+
+                    <span v-else>
+                        Change Password
+                    </span>
+
                 </button>
+
             </div>
+
+
         </form>
+
     </div>
 </template>
