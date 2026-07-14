@@ -5,6 +5,7 @@
         :href="link.url ?? ''"
         class="flex items-center justify-center px-3 py-2 text-sm rounded-lg text-gray-400"
         :class="{ 'bg-gray-200' :link.active, 'opacity-70' : !link.url }"
+        preserve-scroll
         >
             {{ link.label }}
         </Link>

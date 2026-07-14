@@ -10,6 +10,13 @@ const props = defineProps({
 // console.log(props.client)
 const file = ref(null)
 
+const initialState = {
+    file: null,
+    uploader: null,
+    progress: 0,
+    uploading: false,
+    error: null,
+}
 const selectedFileName = ref('Select file to upload')
 
 const chooseFile = () => {
@@ -20,14 +27,7 @@ const onFileSelected = (e) => {
     if (e.target.files.length) {
         selectedFileName.value = e.target.files[0].name
     }
-}
-
-const initialState = {
-    file: null,
-    uploader: null,
-    progress: 0,
-    uploading: false,
-    error: null,
+    // console.log(selectedFileName.value)
 }
 
 const state = reactive({
@@ -42,19 +42,16 @@ const cancel = () => {
     state.uploader.abort()
 }
 
-
 const UploadFile = () => {
     // console.log(123);
-
     state.file = file.value.files[0]
     // console.log(state.file)
-
     if (!state.file) {
         return
     }
-
+    console.log(route('files.store', props.client.id))
     state.uploader = createUpload({
-        endpoint: route('files.store', `${props.client.id}`),
+        endpoint: route('files.store', props.client),
         headers: {
             'X-CSRF-TOKEN': usePage().props.csrf_token
         },
@@ -62,7 +59,7 @@ const UploadFile = () => {
         file: state.file,
         chunkSize: 10 * 1024 // 10mb
     })
-
+    // console.log(123)
     state.uploader.on('attempt', () => {
         state.error = null
         state.uploading = true
@@ -76,16 +73,13 @@ const UploadFile = () => {
         state.reset()
         // Reset the hidden file input
         file.value.value = ''
-
         // Reset the displayed filename
         selectedFileName.value = 'Select file to upload'
-
         router.reload({
             only: ['files'],
             preserveScroll: true
         })
     })
-
     state.uploader.on('error', (error) => {
         state.error = error.detail.message
     })

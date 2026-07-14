@@ -39,7 +39,7 @@ class DeleteClientController extends Controller
         // Finally delete client
         $client->delete();
 
-
+        cache()->flush();
         return redirect()
             ->route('clients')
             ->with('toast', 'You just removed a client');

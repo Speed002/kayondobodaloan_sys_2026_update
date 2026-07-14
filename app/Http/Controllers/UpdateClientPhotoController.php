@@ -38,7 +38,8 @@ public function __invoke(Request $request, Client $client)
             'profile_photo_path' => $path,
         ]);
         // clear cache
-        cache()->forget('single_client' . $client->id);
+        // cache()->forget('single_client' . $client->id);
+        cache()->flush();
 
         return back()->with('success', 'Profile photo updated successfully.');
     }

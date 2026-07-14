@@ -154,7 +154,11 @@
         <div class="header">
             <span class="bg-blue">{{ \Carbon\Carbon::parse($client->doa)->isoFormat('Do MMMM YYYY') }}</span>
             <div class="right-content">
-                <span id="passport_photo"></span>
+                <span id="passport_photo">
+                    @if ($client->profile_photo_path)
+                    <img src="{{ public_path('storage/'.$client->profile_photo_path)}}" width="100%" alt="BTS">
+                    @endif
+                </span>
                 <div style="margin-top:-10px !important;">
                     @php
                     $names = explode(' ', $client->name);
@@ -540,9 +544,11 @@
                     </div>
                 </div>
                 <div class="right-content">
-                    <div class="photo">
-                        <img src="{{ public_path('images/user04.jpg') }}" width="100" alt="">
-                    </div>
+                    <span id="passport_photo">
+                        @if ($client->profile_photo_path)
+                        <img src="{{ public_path('storage/'.$client->profile_photo_path)}}" width="100%" alt="BTS">
+                        @endif
+                    </span>
                     <div class="details">
                         <p>OMUGUZI: <span class="blue-color">{{$client->name}}</span></p>
                         <p>Signature:</p>

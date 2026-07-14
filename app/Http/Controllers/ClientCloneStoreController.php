@@ -47,7 +47,7 @@ class ClientCloneStoreController extends Controller
             $newLoan->client_id = $client->id;
             $newLoan->save();
         }
-
+        cache()->flush();
         return back()->with('toast', 'Successfully cloned ' . $client->name);
     }
 

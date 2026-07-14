@@ -17,8 +17,8 @@ class ClientIndexController extends Controller
         $search = $request->input('search', '');
         $page = $request->has('search') ? 1 : $request->input('page', 1);
         // clear the cache
-        cache()->flush();
-
+        // cache()->flush();
+        // just cache for a small time...
         $clients = cache()->remember(
             "clients.{$search}.page.{$page}",
             now()->addMinutes(10),
@@ -29,7 +29,7 @@ class ClientIndexController extends Controller
                     $query->whereRaw('LOWER(name) LIKE ?', ['%' . strtolower($search) . '%']);
                 }
 
-                return $query->paginate(12, ['*'], 'page', $page);
+                return $query->paginate(18, ['*'], 'page', $page);
             }
         );
         // abort(429);

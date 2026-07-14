@@ -13,9 +13,10 @@ use Pion\Laravel\ChunkUpload\Receiver\FileReceiver;
 
 class FileStoreController extends Controller
 {
-    public function __invoke(Request $request, $client)
+    public function __invoke(Request $request, Client $client)
     {
         // throw new Exception();
+        // dd(123);
 
         $receiver = new FileReceiver(
             UploadedFile::fake()->createWithContent('file', $request->getContent()),
@@ -29,7 +30,7 @@ class FileStoreController extends Controller
         $save = $receiver->receive();
 
         // get the user from the id passed in the $client in order for client to create a file
-        $client = Client::find($client);
+        // $client = Client::find($client);
 
         if ($save->isFinished()) {
             $this->storeFile($request, $save->getFile(), $client);

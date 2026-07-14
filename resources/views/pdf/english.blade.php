@@ -145,7 +145,11 @@
         <div class="header">
             <span class="bg-blue">{{ \Carbon\Carbon::parse($client->doa)->isoFormat('Do MMMM YYYY') }}</span>
             <div class="right-content d-flex flex-column">
-                <span id="passport_photo"></span>
+                <span id="passport_photo">
+                    @if ($client->profile_photo_path)
+                    <img src="{{ public_path('storage/'.$client->profile_photo_path)}}" width="100%" alt="BTS">
+                    @endif
+                </span>
                 @php
                 $names = explode(' ', $client->name);
                 $firstNames = implode(' ', array_slice($names, 0, -1)); // All names except the last
@@ -607,9 +611,11 @@
                     </div>
                 </div>
                 <div class="right-content">
-                    <div class="photo">
-                        <img src="{{ public_path('images/user04.jpg') }}" width="100" alt="">
-                    </div>
+                    <span id="passport_photo">
+                        @if ($client->profile_photo_path)
+                        <img src="{{ public_path('storage/'.$client->profile_photo_path)}}" width="100%" alt="BTS">
+                        @endif
+                    </span>
                     <div class="details">
                         <p>Hirer: <strong class="blue-color">{{$client->name}}</strong></p>
                         <p>Signature:</p>
